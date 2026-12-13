@@ -3134,6 +3134,20 @@
  },
  "agents": [
   {
+   "name": "llm_react_v1",
+   "runtime": "open_agent",
+   "version": "sdk_v1",
+   "model": "local-qwen4",
+   "effort": "high",
+   "accuracy": 0.908309,
+   "n": 349,
+   "date": "2026-12-13",
+   "run_id": "dcd710ad2d524e0ab2dc2108244d29e9",
+   "outcome": "matches",
+   "label": null,
+   "champion": false
+  },
+  {
    "name": "sdk_v1 · claude-sonnet-5",
    "runtime": "agent_sdk",
    "version": "sdk_v1",
@@ -3288,6 +3302,34 @@
    "champion": false
   },
   {
+   "name": "sdk_v1 · student-qwen3-4b-sft2-e1",
+   "runtime": "open_agent",
+   "version": "sdk_v1",
+   "model": "student-qwen3-4b-sft2-e1",
+   "effort": "none",
+   "accuracy": 0.813754,
+   "n": 349,
+   "date": "2026-10-26",
+   "run_id": "269511269e414ac39dc750a207f6342f",
+   "outcome": "falls_short",
+   "label": null,
+   "champion": false
+  },
+  {
+   "name": "sdk_v1 · student-qwen3-4b-sft1-e2",
+   "runtime": "open_agent",
+   "version": "sdk_v1",
+   "model": "student-qwen3-4b-sft1-e2",
+   "effort": "none",
+   "accuracy": 0.802292,
+   "n": 349,
+   "date": "2026-10-25",
+   "run_id": "07eb3b8701214651bd815ec2e5209eaa",
+   "outcome": "falls_short",
+   "label": null,
+   "champion": false
+  },
+  {
    "name": "pipeline v7",
    "runtime": "pipeline",
    "version": "v7",
@@ -3326,6 +3368,20 @@
    "date": "2026-09-04",
    "run_id": "7e2c876dea6449dc8fc15ce195c278df",
    "outcome": "champion",
+   "label": null,
+   "champion": false
+  },
+  {
+   "name": "llm_react_v1",
+   "runtime": "open_agent",
+   "version": "sdk_v1",
+   "model": "student-qwen3-4b",
+   "effort": "none",
+   "accuracy": 0.561605,
+   "n": 349,
+   "date": "2026-10-25",
+   "run_id": "29b63986b539477489a8b1a475b0e5fb",
+   "outcome": "falls_short",
    "label": null,
    "champion": false
   }
@@ -4169,7 +4225,7 @@
   },
   {
    "path": "evaluation/story.json",
-   "sha256": "5c8fe9a928a4657b"
+   "sha256": "25f10b9269d1bf46"
   },
   {
    "path": "evaluation/predictions/evalloop/open-evalloop-test100-sdk_v1·s1-pyd-deepseek-flash-high-20261025_120625.csv",

@@ -472,3 +472,148 @@ def test_the_server_serves_every_student_the_runner_names() -> None:
     assert served == set(STUDENT_MODELS)
     command = modal_app.vllm_command(modal_app.ADAPTERS)
     assert command[command.index("--max-loras") + 1] == str(len(modal_app.ADAPTERS))
+
+
+# --- A local model -------------------------------------------
+
+
+def test_a_local_model_calls_the_gateway_with_its_effort(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from pydantic_ai import Agent
+
+    import convfinqa.llm as llm
+    from convfinqa.config import settings
+
+    sent: list[httpx.Request] = []
+
+    def reply(request: httpx.Request) -> httpx.Response:
+        sent.append(request)
+        return httpx.Response(
+            200,
+            json={
+                "id": "x",
+                "object": "chat.completion",
+                "created": 0,
+                "model": "qwen4-local",
+                "choices": [
+                    {
+                        "index": 0,
+                        "finish_reason": "stop",
+                        "message": {"role": "assistant", "content": "ok"},
+                    }
+                ],
+                "usage": {
+                    "prompt_tokens": 1,
+                    "completion_tokens": 1,
+                    "total_tokens": 2,
+                },
+            },
+        )
+
+    monkeypatch.setattr(settings, "local_llm_url", "http://gateway.invalid:11435/")
+    monkeypatch.setattr(
+        llm,
+        "_open_http_client",
+        lambda: httpx.AsyncClient(transport=httpx.MockTransport(reply)),
+    )
+    llm.reset_provider()
+    try:
+        model = llm.open_agent_model("local-qwen4", "high")
+        asyncio.run(Agent(model).run("hi"))
+    finally:
+        llm.reset_provider()
+
+    (request,) = sent
+    body = json.loads(request.content)
+    assert str(request.url) == "http://gateway.invalid:11435/v1/chat/completions"
+    assert request.headers["authorization"] == "Bearer convfinqa-agent"
+    assert body["model"] == "qwen4-local"
+    assert body["reasoning_effort"] == "high"
+
+
+def test_a_local_model_takes_its_efforts_and_no_temperature() -> None:
+    import convfinqa.llm as llm
+
+    with pytest.raises(ValueError, match="does not fit 'local-qwen4'"):
+        llm.open_agent_model("local-qwen4", "max")
+    with pytest.raises(ValueError, match="applies to a student"):
+        llm.open_agent_model("local-qwen4", "high", temperature=0.2)
+    for effort in llm.LOCAL_EFFORTS:
+        llm.check_open_agent("local-qwen4", effort)
+
+
+def test_a_local_model_costs_nothing() -> None:
+    from datetime import UTC, datetime
+
+    from convfinqa.tracking import cost
+
+    assert (
+        cost.deepseek_cost_usd(
+            "local-qwen4",
+            cache_hit_tokens=10_000,
+            cache_miss_tokens=10_000,
+            output_tokens=10_000,
+            at=datetime(2026, 12, 14, 7, tzinfo=UTC),
+        )
+        == 0.0
+    )
+
+
+async def test_open_run_names_its_own_model_not_the_bundles_deepseek(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Any
+) -> None:
+    """A local-qwen4 pass logs `actor_model` and drops the bundle's DeepSeek
+    `lm_mini`/`lm_max`: a parameter naming a model that made no calls misleads."""
+    import contextlib
+
+    from convfinqa.data.schemas import ConvExample
+    from convfinqa.evalloop import runner
+    from convfinqa.tracking import mlflow_log, registry, tracing
+
+    reg = tmp_path / "registry.json"
+    reg.write_text(registry.REGISTRY_PATH.read_text())
+    monkeypatch.setattr(registry, "REGISTRY_PATH", reg)
+    example = ConvExample(
+        report_id=REPORT,
+        questions=["what was revenue in 2020?"],
+        gold_answers=["200"],
+        gold_programs=["200"],
+        gold_turn_types=["number"],
+        gold_conv_types=["Type I"],
+    )
+    monkeypatch.setattr(runner, "split_report_ids", lambda *a, **k: [REPORT])
+    monkeypatch.setattr(runner, "examples_for", lambda ids: [example])
+    monkeypatch.setattr(runner, "PREDICTIONS_DIR", tmp_path / "preds")
+    monkeypatch.setattr(tracing, "enable", lambda: False)
+
+    async def answer(*a: Any, **kw: Any) -> tuple[list[str], list[str]]:
+        return ["200"], ["200"]
+
+    monkeypatch.setattr(open_agent, "run_conversation", answer)
+    seen: dict[str, Any] = {}
+
+    class _Rec:
+        run_id = "run-local-1"
+
+        def __getattr__(self, name: str) -> Any:
+            return lambda *a, **k: None
+
+    @contextlib.contextmanager
+    def fake_run(name: str, **kw: Any) -> Any:
+        seen.update(kw)
+        yield _Rec()
+
+    monkeypatch.setattr(mlflow_log, "run", fake_run)
+
+    await runner.run_split(
+        "train",
+        "sdk_v1",
+        runtime="open_agent",
+        open_model="local-qwen4",
+        open_effort="high",
+    )
+
+    assert seen["actor_model"] == "local-qwen4"
+    assert set(seen["omit_fingerprint"]) == {"lm_mini", "lm_max"}
+    assert seen["params"]["billing"] == "none"

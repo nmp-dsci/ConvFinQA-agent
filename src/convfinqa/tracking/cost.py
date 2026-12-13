@@ -57,9 +57,10 @@ def deepseek_cost_usd(
 
     A student (s28) is served by vLLM on a Modal GPU, which bills by the second,
     not by the token: its calls cost nothing here, and the GPU time is costed
-    from the server's own wall clock instead of being priced as DeepSeek.
+    from the server's own wall clock instead of being priced as DeepSeek. A
+    local model (`local-*`) costs nothing at all.
     """
-    if model.startswith("student-"):
+    if model.startswith(("student-", "local-")):
         return 0.0
     hit, miss, out = DEEPSEEK_CARD.get(model, DEEPSEEK_CARD["deepseek-flash"])
     scale = 1.0 if deepseek_peak(at) else 0.5

@@ -160,6 +160,10 @@ def test_the_other_agents_are_their_newest_complete_test_passes(
 ) -> None:
     agents = record["agents"]
     assert [a["champion"] for a in agents].count(True) == 1
-    assert agents[0]["champion"] and agents[0]["accuracy"] > 0.9
+    # Best first by accuracy; the champion need not top it (local-qwen4 at
+    # 90.8% sits above sdk_v1's 90.5%, not significantly, so it does not promote).
+    accuracies = [a["accuracy"] for a in agents]
+    assert accuracies == sorted(accuracies, reverse=True)
+    assert next(a for a in agents if a["champion"])["accuracy"] > 0.9
     keys = [(a["runtime"], a["version"], a["model"], a["effort"]) for a in agents]
     assert len(keys) == len(set(keys))

@@ -232,10 +232,11 @@ def get_model(model_name: str | None = None) -> OpenAIChatModel:
 
 def reset_provider() -> None:
     """Drop the cached providers. For tests that flip settings between cases."""
-    global _provider, _open_provider, _student_provider
+    global _provider, _open_provider, _student_provider, _local_provider
     _provider = None
     _open_provider = None
     _student_provider = None
+    _local_provider = None
 
 
 # --- The open runtime (s25): sdk_v1's contract on an open model ---------------
@@ -270,10 +271,16 @@ STUDENT_MODELS: tuple[str, ...] = (
     "student-qwen3-4b-dpo1full-e0p5",
     "student-qwen3-4b-dpo1full-e1",
 )
-OPEN_MODELS: tuple[str, ...] = (*DEEPSEEK_OPEN_MODELS, *STUDENT_MODELS)
+# A local model behind an OpenAI-compatible endpoint (Ollama), reached at
+# LOCAL_LLM_URL. It thinks at
+# the effort it is given, so unlike a student it takes low/high or none.
+LOCAL_MODELS: tuple[str, ...] = ("local-qwen4",)
+LOCAL_EFFORTS: tuple[str, ...] = ("none", "low", "high")
+OPEN_MODELS: tuple[str, ...] = (*DEEPSEEK_OPEN_MODELS, *STUDENT_MODELS, *LOCAL_MODELS)
 OPEN_EFFORTS: tuple[str, ...] = ("low", "high", "max", "none")
 OPEN_BILLING = "deepseek-api"
 STUDENT_BILLING = "modal"
+LOCAL_BILLING = "none"
 # Qwen's recommended sampling for Instruct-2507, as tau-telecom-sft served it.
 STUDENT_SAMPLING: dict[str, Any] = {
     "temperature": 0.7,
@@ -320,6 +327,12 @@ def open_agent_model(
     check_open_agent(model, effort)
     if model in STUDENT_MODELS:
         return _student_model(model, temperature)
+    if model in LOCAL_MODELS:
+        if temperature is not None:
+            raise ValueError(
+                f"a sampling temperature applies to a student, not {model!r}"
+            )
+        return _local_model(model, effort)
     if temperature is not None:
         raise ValueError(f"a sampling temperature applies to a student, not {model!r}")
     from pydantic_ai.providers.deepseek import DeepSeekProvider
@@ -350,6 +363,12 @@ def check_open_agent(model: str, effort: str) -> None:
         raise ValueError(
             f"unknown open effort {effort!r}; expected one of {OPEN_EFFORTS}"
         )
+    if model in LOCAL_MODELS:
+        if effort not in LOCAL_EFFORTS:
+            raise ValueError(
+                f"open effort {effort!r} does not fit {model!r}: one of {LOCAL_EFFORTS}"
+            )
+        return
     if (model in STUDENT_MODELS) != (effort == "none"):
         raise ValueError(
             f"open effort {effort!r} does not fit {model!r}: a student takes 'none', "
@@ -402,6 +421,35 @@ def _student_model(model: str, temperature: float | None = None) -> OpenAIChatMo
         provider=_student_provider,
         profile=_student_profile(),
         settings=ModelSettings(**sampling),  # type: ignore[typeddict-item]
+    )
+
+
+_local_provider: Any = None
+
+#: The served model name behind each local open model.
+_LOCAL_SERVED = {"local-qwen4": "qwen4-local"}
+
+
+def _local_model(model: str, effort: str) -> OpenAIChatModel:
+    """A local model behind an OpenAI-compatible endpoint, thinking at `effort`.
+
+    The key is a placeholder; nothing checks it.
+    The effort goes in the body as `reasoning_effort` (Ollama's knob; "none"
+    switches thinking off), and tool choice is left to the model as for the
+    student, because a thinking model may not be forced into a tool call.
+    """
+    global _local_provider
+    if _local_provider is None:
+        _local_provider = OpenAIProvider(
+            base_url=f"{settings.local_llm_url.rstrip('/')}/v1",
+            api_key="convfinqa-agent",
+            http_client=_open_http_client(),
+        )
+    return OpenAIChatModel(
+        _LOCAL_SERVED[model],
+        provider=_local_provider,
+        profile=_student_profile(),
+        settings=ModelSettings(extra_body={"reasoning_effort": effort}),
     )
 
 

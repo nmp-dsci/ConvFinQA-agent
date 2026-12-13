@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-25T01:36:14+00:00",
+ "generated_at": "2026-12-13T04:37:49+00:00",
  "campaign_record_from": "2026-09-08T03:54:37+00:00",
  "champion": "sdk_v1",
  "champion_agent": {
@@ -657,22 +657,22 @@
   },
   "open_agent": {
    "version": "sdk_v1",
-   "run_name": "open-evalloop-test100-sdk_v1\u00b7s1-pyd-deepseek-flash-high-20261025_120625",
-   "accuracy": 0.876791,
+   "run_name": "open-evalloop-test100-sdk_v1\u00b7s1-pyd-local-qwen4-high-20261213_094813",
+   "accuracy": 0.908309,
    "by_turn_type": {
-    "number": 0.963964,
-    "program": 0.836134
+    "number": 0.990991,
+    "program": 0.869748
    },
    "panel": {
-    "triage": 0.974212,
-    "preprocess": 0.833333,
-    "retriever": 0.804851,
-    "calculator": 0.835443
+    "triage": 0.977077,
+    "preprocess": 0.834783,
+    "retriever": 0.824648,
+    "calculator": 0.869198
    },
-   "cost": 0.22212,
-   "wall": 261.67,
-   "program_accuracy": 0.392405,
-   "model": "deepseek-flash",
+   "cost": 0.0,
+   "wall": 14672.87,
+   "program_accuracy": 0.396624,
+   "model": "local-qwen4",
    "effort": "high",
    "agent_name": "llm_react_v1"
   },
@@ -1555,6 +1555,418 @@
     "at": 1792890385955,
     "candidate_accuracy": 0.876791,
     "runtime": "open_agent"
+   },
+   {
+    "version": "sdk_v1",
+    "baseline_version": "sdk_v1",
+    "baseline_model": "claude-sonnet-5",
+    "baseline_effort": "high",
+    "candidate_model": "student-qwen3-4b",
+    "candidate_effort": "none",
+    "baseline_run": "sdk-evalloop-test100-sdk_v1\u00b7s1-20260905_174627",
+    "candidate_run": "open-evalloop-test100-sdk_v1\u00b7s1-pyd-student-qwen3-4b-none-20261025_153651",
+    "n_compared": 349,
+    "delta_pp": -34.384,
+    "p_value": 0.0,
+    "p_worse": 0.0,
+    "p_better": 1.0,
+    "ci": [
+     -0.421512,
+     -0.271739
+    ],
+    "fixed": 4,
+    "broken": 124,
+    "significant": true,
+    "by_turn_type": {
+     "number": {
+      "n": 111,
+      "baseline_accuracy": 0.954955,
+      "candidate_accuracy": 0.837838,
+      "delta_pp": -11.7117,
+      "fixed": 1,
+      "broken": 14,
+      "n_flip_clusters": 11,
+      "cluster_z": -2.6,
+      "cluster_p_one_sided": 0.995339,
+      "mcnemar_p_one_sided": 0.99996948
+     },
+     "program": {
+      "n": 238,
+      "baseline_accuracy": 0.882353,
+      "candidate_accuracy": 0.432773,
+      "delta_pp": -44.958,
+      "fixed": 3,
+      "broken": 110,
+      "n_flip_clusters": 68,
+      "cluster_z": -7.1652,
+      "cluster_p_one_sided": 1.0,
+      "mcnemar_p_one_sided": 1.0
+     }
+    },
+    "ceiling_errors": {
+     "baseline": 0,
+     "candidate": 0
+    },
+    "cluster_z": -7.1459,
+    "train": {
+     "by_seed": [],
+     "pooled": {
+      "n_draws": 0
+     }
+    },
+    "verdict": {
+     "version": "sdk_v1",
+     "candidate_model": "student-qwen3-4b",
+     "candidate_effort": "none",
+     "candidate_run": "open-evalloop-test100-sdk_v1\u00b7s1-pyd-student-qwen3-4b-none-20261025_153651",
+     "outcome": "falls_short",
+     "reason": "falls_short: \u0394 -34.38pp, CI low -42.1512pp (margin \u22123.0pp); failed test_ci_within_margin, test_not_worse, program_turns_not_worse; no train evidence",
+     "margin_pp": 3.0,
+     "checks": [
+      {
+       "name": "test_beats",
+       "ok": false,
+       "detail": "\u0394 -34.38pp, one-sided cluster p 1.0"
+      },
+      {
+       "name": "test_ci_within_margin",
+       "ok": false,
+       "detail": "95% CI lower bound -42.1512pp vs \u22123.0pp"
+      },
+      {
+       "name": "test_not_worse",
+       "ok": false,
+       "detail": "one-sided p toward worse 0.0"
+      },
+      {
+       "name": "program_turns_not_worse",
+       "ok": false,
+       "detail": "program turns: p toward worse 0.0"
+      },
+      {
+       "name": "train_not_worse",
+       "ok": null,
+       "detail": "conversations right to the end None \u2192 None of None, p toward worse None"
+      },
+      {
+       "name": "no_extra_ceiling_errors",
+       "ok": true,
+       "detail": "token-ceiling errors 0 \u2192 0"
+      }
+     ]
+    },
+    "at": 1792903011909,
+    "candidate_accuracy": 0.561605,
+    "runtime": "open_agent"
+   },
+   {
+    "version": "sdk_v1",
+    "baseline_version": "sdk_v1",
+    "baseline_model": "claude-sonnet-5",
+    "baseline_effort": "high",
+    "candidate_model": "student-qwen3-4b-sft1-e2",
+    "candidate_effort": "none",
+    "baseline_run": "sdk-evalloop-test100-sdk_v1\u00b7s1-20260905_174627",
+    "candidate_run": "open-evalloop-test100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-sft1-e2-none-20261025_234227",
+    "n_compared": 349,
+    "delta_pp": -10.3152,
+    "p_value": 2.8e-05,
+    "p_worse": 2.8e-05,
+    "p_better": 0.999972,
+    "ci": [
+     -0.152047,
+     -0.057851
+    ],
+    "fixed": 5,
+    "broken": 41,
+    "significant": true,
+    "by_turn_type": {
+     "number": {
+      "n": 111,
+      "baseline_accuracy": 0.954955,
+      "candidate_accuracy": 0.927928,
+      "delta_pp": -2.7027,
+      "fixed": 1,
+      "broken": 4,
+      "n_flip_clusters": 4,
+      "cluster_z": -1.1339,
+      "cluster_p_one_sided": 0.87158,
+      "mcnemar_p_one_sided": 0.96875
+     },
+     "program": {
+      "n": 238,
+      "baseline_accuracy": 0.882353,
+      "candidate_accuracy": 0.743697,
+      "delta_pp": -13.8655,
+      "fixed": 4,
+      "broken": 37,
+      "n_flip_clusters": 31,
+      "cluster_z": -4.1576,
+      "cluster_p_one_sided": 0.999984,
+      "mcnemar_p_one_sided": 0.99999999
+     }
+    },
+    "ceiling_errors": {
+     "baseline": 0,
+     "candidate": 0
+    },
+    "cluster_z": -4.0249,
+    "train": {
+     "by_seed": [],
+     "pooled": {
+      "n_draws": 0
+     }
+    },
+    "verdict": {
+     "version": "sdk_v1",
+     "candidate_model": "student-qwen3-4b-sft1-e2",
+     "candidate_effort": "none",
+     "candidate_run": "open-evalloop-test100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-sft1-e2-none-20261025_234227",
+     "outcome": "falls_short",
+     "reason": "falls_short: \u0394 -10.32pp, CI low -15.2047pp (margin \u22123.0pp); failed test_ci_within_margin, test_not_worse, program_turns_not_worse; no train evidence",
+     "margin_pp": 3.0,
+     "checks": [
+      {
+       "name": "test_beats",
+       "ok": false,
+       "detail": "\u0394 -10.32pp, one-sided cluster p 0.999972"
+      },
+      {
+       "name": "test_ci_within_margin",
+       "ok": false,
+       "detail": "95% CI lower bound -15.2047pp vs \u22123.0pp"
+      },
+      {
+       "name": "test_not_worse",
+       "ok": false,
+       "detail": "one-sided p toward worse 2.8e-05"
+      },
+      {
+       "name": "program_turns_not_worse",
+       "ok": false,
+       "detail": "program turns: p toward worse 1.6e-05"
+      },
+      {
+       "name": "train_not_worse",
+       "ok": null,
+       "detail": "conversations right to the end None \u2192 None of None, p toward worse None"
+      },
+      {
+       "name": "no_extra_ceiling_errors",
+       "ok": true,
+       "detail": "token-ceiling errors 0 \u2192 0"
+      }
+     ]
+    },
+    "at": 1792932148599,
+    "candidate_accuracy": 0.802292,
+    "runtime": "open_agent"
+   },
+   {
+    "version": "sdk_v1",
+    "baseline_version": "sdk_v1",
+    "baseline_model": "claude-sonnet-5",
+    "baseline_effort": "high",
+    "candidate_model": "student-qwen3-4b-sft2-e1",
+    "candidate_effort": "none",
+    "baseline_run": "sdk-evalloop-test100-sdk_v1\u00b7s1-20260905_174627",
+    "candidate_run": "open-evalloop-test100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-sft2-e1-none-20261026_050617",
+    "n_compared": 349,
+    "delta_pp": -9.1691,
+    "p_value": 0.000545,
+    "p_worse": 0.000545,
+    "p_better": 0.999455,
+    "ci": [
+     -0.146552,
+     -0.041322
+    ],
+    "fixed": 8,
+    "broken": 40,
+    "significant": true,
+    "by_turn_type": {
+     "number": {
+      "n": 111,
+      "baseline_accuracy": 0.954955,
+      "candidate_accuracy": 0.945946,
+      "delta_pp": -0.9009,
+      "fixed": 4,
+      "broken": 5,
+      "n_flip_clusters": 6,
+      "cluster_z": -0.2582,
+      "cluster_p_one_sided": 0.601873,
+      "mcnemar_p_one_sided": 0.74609375
+     },
+     "program": {
+      "n": 238,
+      "baseline_accuracy": 0.882353,
+      "candidate_accuracy": 0.752101,
+      "delta_pp": -13.0252,
+      "fixed": 4,
+      "broken": 35,
+      "n_flip_clusters": 27,
+      "cluster_z": -3.8451,
+      "cluster_p_one_sided": 0.99994,
+      "mcnemar_p_one_sided": 0.99999998
+     }
+    },
+    "ceiling_errors": {
+     "baseline": 0,
+     "candidate": 0
+    },
+    "cluster_z": -3.266,
+    "train": {
+     "by_seed": [],
+     "pooled": {
+      "n_draws": 0
+     }
+    },
+    "verdict": {
+     "version": "sdk_v1",
+     "candidate_model": "student-qwen3-4b-sft2-e1",
+     "candidate_effort": "none",
+     "candidate_run": "open-evalloop-test100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-sft2-e1-none-20261026_050617",
+     "outcome": "falls_short",
+     "reason": "falls_short: \u0394 -9.17pp, CI low -14.6552pp (margin \u22123.0pp); failed test_ci_within_margin, test_not_worse, program_turns_not_worse; no train evidence",
+     "margin_pp": 3.0,
+     "checks": [
+      {
+       "name": "test_beats",
+       "ok": false,
+       "detail": "\u0394 -9.17pp, one-sided cluster p 0.999455"
+      },
+      {
+       "name": "test_ci_within_margin",
+       "ok": false,
+       "detail": "95% CI lower bound -14.6552pp vs \u22123.0pp"
+      },
+      {
+       "name": "test_not_worse",
+       "ok": false,
+       "detail": "one-sided p toward worse 0.000545"
+      },
+      {
+       "name": "program_turns_not_worse",
+       "ok": false,
+       "detail": "program turns: p toward worse 6e-05"
+      },
+      {
+       "name": "train_not_worse",
+       "ok": null,
+       "detail": "conversations right to the end None \u2192 None of None, p toward worse None"
+      },
+      {
+       "name": "no_extra_ceiling_errors",
+       "ok": true,
+       "detail": "token-ceiling errors 0 \u2192 0"
+      }
+     ]
+    },
+    "at": 1792951578248,
+    "candidate_accuracy": 0.813754,
+    "runtime": "open_agent"
+   },
+   {
+    "version": "sdk_v1",
+    "baseline_version": "sdk_v1",
+    "baseline_model": "claude-sonnet-5",
+    "baseline_effort": "high",
+    "candidate_model": "local-qwen4",
+    "candidate_effort": "high",
+    "baseline_run": "sdk-evalloop-test100-sdk_v1\u00b7s1-20260905_174627",
+    "candidate_run": "open-evalloop-test100-sdk_v1\u00b7s1-pyd-local-qwen4-high-20261213_094813",
+    "n_compared": 349,
+    "delta_pp": 0.2865,
+    "p_value": 0.428731,
+    "p_worse": 0.571269,
+    "p_better": 0.428731,
+    "ci": [
+     -0.027855,
+     0.034384
+    ],
+    "fixed": 10,
+    "broken": 9,
+    "significant": false,
+    "by_turn_type": {
+     "number": {
+      "n": 111,
+      "baseline_accuracy": 0.954955,
+      "candidate_accuracy": 0.990991,
+      "delta_pp": 3.6036,
+      "fixed": 4,
+      "broken": 0,
+      "n_flip_clusters": 3,
+      "cluster_z": 1.633,
+      "cluster_p_one_sided": 0.051235,
+      "mcnemar_p_one_sided": 0.0625
+     },
+     "program": {
+      "n": 238,
+      "baseline_accuracy": 0.882353,
+      "candidate_accuracy": 0.869748,
+      "delta_pp": -1.2605,
+      "fixed": 6,
+      "broken": 9,
+      "n_flip_clusters": 12,
+      "cluster_z": -0.6547,
+      "cluster_p_one_sided": 0.743655,
+      "mcnemar_p_one_sided": 0.84912109
+     }
+    },
+    "ceiling_errors": {
+     "baseline": 0,
+     "candidate": 0
+    },
+    "cluster_z": 0.1796,
+    "train": {
+     "by_seed": [],
+     "pooled": {
+      "n_draws": 0
+     }
+    },
+    "verdict": {
+     "version": "sdk_v1",
+     "candidate_model": "local-qwen4",
+     "candidate_effort": "high",
+     "candidate_run": "open-evalloop-test100-sdk_v1\u00b7s1-pyd-local-qwen4-high-20261213_094813",
+     "outcome": "matches",
+     "reason": "matches: \u0394 +0.29pp, CI low -2.7855pp (margin \u22123.0pp); no train evidence",
+     "margin_pp": 3.0,
+     "checks": [
+      {
+       "name": "test_beats",
+       "ok": false,
+       "detail": "\u0394 +0.29pp, one-sided cluster p 0.428731"
+      },
+      {
+       "name": "test_ci_within_margin",
+       "ok": true,
+       "detail": "95% CI lower bound -2.7855pp vs \u22123.0pp"
+      },
+      {
+       "name": "test_not_worse",
+       "ok": true,
+       "detail": "one-sided p toward worse 0.571269"
+      },
+      {
+       "name": "program_turns_not_worse",
+       "ok": true,
+       "detail": "program turns: p toward worse 0.256345"
+      },
+      {
+       "name": "train_not_worse",
+       "ok": null,
+       "detail": "conversations right to the end None \u2192 None of None, p toward worse None"
+      },
+      {
+       "name": "no_extra_ceiling_errors",
+       "ok": true,
+       "detail": "token-ceiling errors 0 \u2192 0"
+      }
+     ]
+    },
+    "at": 1797115694331,
+    "candidate_accuracy": 0.908309,
+    "runtime": "open_agent"
    }
   ]
  },
@@ -1974,6 +2386,193 @@
     "delta_pp": -2.8653,
     "p_value": 0.090725,
     "p_kind": "one-sided toward worse",
+    "paired": true,
+    "champion_of_the_day": "sdk_v1"
+   }
+  },
+  {
+   "at_ms": 1792903011909,
+   "date": "2026-10-25",
+   "run_id": "29b63986b539477489a8b1a475b0e5fb",
+   "run_name": "open-evalloop-test100-sdk_v1\u00b7s1-pyd-student-qwen3-4b-none-20261025_153651",
+   "version": "sdk_v1",
+   "agent_name": "llm_react_v1",
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b",
+   "effort": "none",
+   "accuracy": 0.561605,
+   "n_scored": 349,
+   "n_questions": 349,
+   "complete": true,
+   "cost": 0.0,
+   "champion_run": false,
+   "label": null,
+   "outcome": "falls_short",
+   "reason": "falls_short: \u0394 -34.38pp, CI low -42.1512pp (margin \u22123.0pp); failed test_ci_within_margin, test_not_worse, program_turns_not_worse; no train evidence",
+   "vs": {
+    "version": "sdk_v1",
+    "model": "claude-sonnet-5",
+    "delta_pp": -34.384,
+    "p_value": 0.0,
+    "p_kind": "one-sided toward worse",
+    "paired": true,
+    "champion_of_the_day": "sdk_v1"
+   }
+  },
+  {
+   "at_ms": 1792917565120,
+   "date": "2026-10-25",
+   "run_id": "ec93b5b41e4f45d8aca655dfe5983d10",
+   "run_name": "open-evalloop-test100-sdk_v1\u00b7s1-pyd-student-qwen3-4b-sft1-e2-none-20261025_193924",
+   "version": "sdk_v1",
+   "agent_name": "llm_react_v1",
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-sft1-e2",
+   "effort": "none",
+   "accuracy": 0.0,
+   "n_scored": 0,
+   "n_questions": 349,
+   "complete": false,
+   "cost": 0.0,
+   "champion_run": false,
+   "label": null,
+   "outcome": "incomplete",
+   "reason": "349 turns unscored \u2014 a subset of the split, never compared",
+   "vs": null
+  },
+  {
+   "at_ms": 1792917827023,
+   "date": "2026-10-25",
+   "run_id": "eb5ae99cbc2e4db59fd33931f6a1c9d6",
+   "run_name": "open-evalloop-test100-sdk_v1\u00b7s1-pyd-student-qwen3-4b-sft1-e2-none-20261025_194346",
+   "version": "sdk_v1",
+   "agent_name": "llm_react_v1",
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-sft1-e2",
+   "effort": "none",
+   "accuracy": 0.773639,
+   "n_scored": 349,
+   "n_questions": 349,
+   "complete": true,
+   "cost": 0.0,
+   "champion_run": false,
+   "label": null,
+   "outcome": "scored",
+   "reason": "",
+   "vs": {
+    "version": "sdk_v1",
+    "model": "claude-sonnet-5",
+    "delta_pp": -13.1805,
+    "p_value": null,
+    "p_kind": null,
+    "paired": false,
+    "champion_of_the_day": "sdk_v1"
+   }
+  },
+  {
+   "at_ms": 1792932148599,
+   "date": "2026-10-25",
+   "run_id": "07eb3b8701214651bd815ec2e5209eaa",
+   "run_name": "open-evalloop-test100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-sft1-e2-none-20261025_234227",
+   "version": "sdk_v1",
+   "agent_name": null,
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-sft1-e2",
+   "effort": "none",
+   "accuracy": 0.802292,
+   "n_scored": 349,
+   "n_questions": 349,
+   "complete": true,
+   "cost": 0.0,
+   "champion_run": false,
+   "label": null,
+   "outcome": "falls_short",
+   "reason": "falls_short: \u0394 -10.32pp, CI low -15.2047pp (margin \u22123.0pp); failed test_ci_within_margin, test_not_worse, program_turns_not_worse; no train evidence",
+   "vs": {
+    "version": "sdk_v1",
+    "model": "claude-sonnet-5",
+    "delta_pp": -10.3152,
+    "p_value": 2.8e-05,
+    "p_kind": "one-sided toward worse",
+    "paired": true,
+    "champion_of_the_day": "sdk_v1"
+   }
+  },
+  {
+   "at_ms": 1792951578248,
+   "date": "2026-10-26",
+   "run_id": "269511269e414ac39dc750a207f6342f",
+   "run_name": "open-evalloop-test100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-sft2-e1-none-20261026_050617",
+   "version": "sdk_v1",
+   "agent_name": null,
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-sft2-e1",
+   "effort": "none",
+   "accuracy": 0.813754,
+   "n_scored": 349,
+   "n_questions": 349,
+   "complete": true,
+   "cost": 0.0,
+   "champion_run": false,
+   "label": null,
+   "outcome": "falls_short",
+   "reason": "falls_short: \u0394 -9.17pp, CI low -14.6552pp (margin \u22123.0pp); failed test_ci_within_margin, test_not_worse, program_turns_not_worse; no train evidence",
+   "vs": {
+    "version": "sdk_v1",
+    "model": "claude-sonnet-5",
+    "delta_pp": -9.1691,
+    "p_value": 0.000545,
+    "p_kind": "one-sided toward worse",
+    "paired": true,
+    "champion_of_the_day": "sdk_v1"
+   }
+  },
+  {
+   "at_ms": 1794888694858,
+   "date": "2026-11-17",
+   "run_id": "b4e7226854f240e4a2fe600fb2a02558",
+   "run_name": "open-evalloop-test100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-dpo1full-e1-none-20261117_151134",
+   "version": "sdk_v1",
+   "agent_name": null,
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-dpo1full-e1",
+   "effort": "none",
+   "accuracy": 0.967742,
+   "n_scored": 31,
+   "n_questions": 349,
+   "complete": false,
+   "cost": 0.0,
+   "champion_run": false,
+   "label": null,
+   "outcome": "incomplete",
+   "reason": "318 turns unscored \u2014 a subset of the split, never compared",
+   "vs": null
+  },
+  {
+   "at_ms": 1797115694331,
+   "date": "2026-12-13",
+   "run_id": "dcd710ad2d524e0ab2dc2108244d29e9",
+   "run_name": "open-evalloop-test100-sdk_v1\u00b7s1-pyd-local-qwen4-high-20261213_094813",
+   "version": "sdk_v1",
+   "agent_name": "llm_react_v1",
+   "runtime": "open_agent",
+   "model": "local-qwen4",
+   "effort": "high",
+   "accuracy": 0.908309,
+   "n_scored": 349,
+   "n_questions": 349,
+   "complete": true,
+   "cost": 0.0,
+   "champion_run": false,
+   "label": null,
+   "outcome": "matches",
+   "reason": "matches: \u0394 +0.29pp, CI low -2.7855pp (margin \u22123.0pp); no train evidence",
+   "vs": {
+    "version": "sdk_v1",
+    "model": "claude-sonnet-5",
+    "delta_pp": 0.2865,
+    "p_value": 0.428731,
+    "p_kind": "one-sided toward better",
     "paired": true,
     "champion_of_the_day": "sdk_v1"
    }
@@ -2621,6 +3220,422 @@
    "train_seed": "2028",
    "stop_at_first_wrong": true,
    "campaign": "o01",
+   "complete": true
+  },
+  {
+   "at_ms": 1792898643177,
+   "date": "2026-10-25",
+   "run_name": "open-evalloop-train552-sdk_v1\u00b7s1-pyd-deepseek-flash-high-20261025_142402",
+   "version": "sdk_v1",
+   "agent_name": "llm_react_v1",
+   "runtime": "open_agent",
+   "model": "deepseek-flash",
+   "effort": "high",
+   "accuracy": 0.810336,
+   "n_questions": 1993,
+   "train_seed": "2027",
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1792899790346,
+   "date": "2026-10-25",
+   "run_name": "open-evalloop-train3-sdk_v1\u00b7s1-pyd-student-qwen3-4b-none-20261025_144309",
+   "version": "sdk_v1",
+   "agent_name": "llm_react_v1",
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b",
+   "effort": "none",
+   "accuracy": 0.333333,
+   "n_questions": 12,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1792900340353,
+   "date": "2026-10-25",
+   "run_name": "open-evalloop-train3-sdk_v1\u00b7s1-pyd-student-qwen3-4b-none-20261025_145219",
+   "version": "sdk_v1",
+   "agent_name": "llm_react_v1",
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b",
+   "effort": "none",
+   "accuracy": 0.25,
+   "n_questions": 12,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1792900742172,
+   "date": "2026-10-25",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pyd-student-qwen3-4b-none-20261025_145901",
+   "version": "sdk_v1",
+   "agent_name": "llm_react_v1",
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b",
+   "effort": "none",
+   "accuracy": 0.542466,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1792912746990,
+   "date": "2026-10-25",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pyd-student-qwen3-4b-sft1-e1-none-20261025_181906",
+   "version": "sdk_v1",
+   "agent_name": "llm_react_v1",
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-sft1-e1",
+   "effort": "none",
+   "accuracy": 0.671233,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1792913946437,
+   "date": "2026-10-25",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pyd-student-qwen3-4b-sft1-e2-none-20261025_183905",
+   "version": "sdk_v1",
+   "agent_name": "llm_react_v1",
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-sft1-e2",
+   "effort": "none",
+   "accuracy": 0.717808,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1792915067546,
+   "date": "2026-10-25",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pyd-student-qwen3-4b-sft1-e3-none-20261025_185746",
+   "version": "sdk_v1",
+   "agent_name": "llm_react_v1",
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-sft1-e3",
+   "effort": "none",
+   "accuracy": 0.690411,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1792925799953,
+   "date": "2026-10-25",
+   "run_name": "open-evalloop-train600-sdk_v1\u00b7s1-pyd-deepseek-flash-high-20261025_215639",
+   "version": "sdk_v1",
+   "agent_name": "llm_react_v1",
+   "runtime": "open_agent",
+   "model": "deepseek-flash",
+   "effort": "high",
+   "accuracy": 0.809327,
+   "n_questions": 3152,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1792926003539,
+   "date": "2026-10-25",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pyd-student-qwen3-4b-sft1-e2-t0p2-none-20261025_220002",
+   "version": "sdk_v1",
+   "agent_name": "llm_react_v1",
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-sft1-e2",
+   "effort": "none",
+   "accuracy": 0.70137,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1792926012276,
+   "date": "2026-10-25",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-sft1-e2-none-20261025_220011",
+   "version": "sdk_v1",
+   "agent_name": null,
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-sft1-e2",
+   "effort": "none",
+   "accuracy": 0.706849,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1792935472623,
+   "date": "2026-10-26",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-sft2-e0p5-none-20261026_003751",
+   "version": "sdk_v1",
+   "agent_name": null,
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-sft2-e0p5",
+   "effort": "none",
+   "accuracy": 0.742466,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1792940477105,
+   "date": "2026-10-26",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-sft2-e1-none-20261026_020116",
+   "version": "sdk_v1",
+   "agent_name": null,
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-sft2-e1",
+   "effort": "none",
+   "accuracy": 0.764384,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1792945397664,
+   "date": "2026-10-26",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-sft2-e1p5-none-20261026_032317",
+   "version": "sdk_v1",
+   "agent_name": null,
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-sft2-e1p5",
+   "effort": "none",
+   "accuracy": 0.747945,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1792950389319,
+   "date": "2026-10-26",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-sft2-e2-none-20261026_044628",
+   "version": "sdk_v1",
+   "agent_name": null,
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-sft2-e2",
+   "effort": "none",
+   "accuracy": 0.756164,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1794492939960,
+   "date": "2026-11-13",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-dpo1-e2-none-20261113_011539",
+   "version": "sdk_v1",
+   "agent_name": null,
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-dpo1-e2",
+   "effort": "none",
+   "accuracy": 0.775342,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1794492939960,
+   "date": "2026-11-13",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-dpo1-e1-none-20261113_011539",
+   "version": "sdk_v1",
+   "agent_name": null,
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-dpo1-e1",
+   "effort": "none",
+   "accuracy": 0.775342,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1794561755388,
+   "date": "2026-11-13",
+   "run_name": "open-evalloop-train438-sdk_v1\u00b7s1-pyd-deepseek-flash-high-20261113_202234",
+   "version": "sdk_v1",
+   "agent_name": "llm_react_v1",
+   "runtime": "open_agent",
+   "model": "deepseek-flash",
+   "effort": "high",
+   "accuracy": 0.534392,
+   "n_questions": 1323,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1794565252187,
+   "date": "2026-11-13",
+   "run_name": "open-evalloop-train438-sdk_v1\u00b7s1-pyd-deepseek-flash-high-20261113_212051",
+   "version": "sdk_v1",
+   "agent_name": "llm_react_v1",
+   "runtime": "open_agent",
+   "model": "deepseek-flash",
+   "effort": "high",
+   "accuracy": 0.540438,
+   "n_questions": 1323,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1794566449715,
+   "date": "2026-11-13",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-sft2-e1-none-20261113_214048",
+   "version": "sdk_v1",
+   "agent_name": null,
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-sft2-e1",
+   "effort": "none",
+   "accuracy": 0.0,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": false
+  },
+  {
+   "at_ms": 1794566449715,
+   "date": "2026-11-13",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-dpo1full-e0p5-none-20261113_214048",
+   "version": "sdk_v1",
+   "agent_name": null,
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-dpo1full-e0p5",
+   "effort": "none",
+   "accuracy": 0.0,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": false
+  },
+  {
+   "at_ms": 1794566449715,
+   "date": "2026-11-13",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-dpo1full-e1-none-20261113_214048",
+   "version": "sdk_v1",
+   "agent_name": null,
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-dpo1full-e1",
+   "effort": "none",
+   "accuracy": 0.0,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": false
+  },
+  {
+   "at_ms": 1794566659984,
+   "date": "2026-11-13",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-dpo1full-e0p5-none-20261113_214419",
+   "version": "sdk_v1",
+   "agent_name": null,
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-dpo1full-e0p5",
+   "effort": "none",
+   "accuracy": 0.79726,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1794566659984,
+   "date": "2026-11-13",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-dpo1full-e1-none-20261113_214419",
+   "version": "sdk_v1",
+   "agent_name": null,
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-dpo1full-e1",
+   "effort": "none",
+   "accuracy": 0.841226,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": false
+  },
+  {
+   "at_ms": 1794566659984,
+   "date": "2026-11-13",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-sft2-e1-none-20261113_214419",
+   "version": "sdk_v1",
+   "agent_name": null,
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-sft2-e1",
+   "effort": "none",
+   "accuracy": 0.750685,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1794570640208,
+   "date": "2026-11-13",
+   "run_name": "open-evalloop-train100-sdk_v1\u00b7s1-pydchk-student-qwen3-4b-dpo1full-e1-none-20261113_225039",
+   "version": "sdk_v1",
+   "agent_name": null,
+   "runtime": "open_agent",
+   "model": "student-qwen3-4b-dpo1full-e1",
+   "effort": "none",
+   "accuracy": 0.827397,
+   "n_questions": 365,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
+   "complete": true
+  },
+  {
+   "at_ms": 1797115039070,
+   "date": "2026-12-13",
+   "run_name": "open-evalloop-train3-sdk_v1\u00b7s1-pyd-local-qwen4-high-20261213_093718",
+   "version": "sdk_v1",
+   "agent_name": "llm_react_v1",
+   "runtime": "open_agent",
+   "model": "local-qwen4",
+   "effort": "high",
+   "accuracy": 0.615385,
+   "n_questions": 13,
+   "train_seed": null,
+   "stop_at_first_wrong": false,
+   "campaign": null,
    "complete": true
   }
  ],

@@ -96,6 +96,11 @@ class Settings(BaseSettings):
     modal_proxy_token_id: SecretStr | None = None
     modal_proxy_token_secret: SecretStr | None = None
 
+    # ---- A local model ----------------------------------------------------
+    # A local Qwen4 behind an OpenAI-compatible endpoint (Ollama itself is
+    # :11434); `--open-model local-qwen4` calls it here. Bound to 127.0.0.1, no key.
+    local_llm_url: str = "http://127.0.0.1:11435"
+
     # ---- Agent SDK runtime (the qa_agent experiment) ----------------------
     # The single-session challenger: one Claude session does triage, planning,
     # retrieval and calculation for a whole conversation, with the calculator
