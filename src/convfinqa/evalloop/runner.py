@@ -881,6 +881,8 @@ async def run_split(
 
         from convfinqa.config import settings
         from convfinqa.llm import (
+            LOCAL_BILLING,
+            LOCAL_MODELS,
             OPEN_BILLING,
             STUDENT_BILLING,
             STUDENT_MODELS,
@@ -920,7 +922,9 @@ async def run_split(
                 "student_temperature": student_temperature
                 if student_temperature is not None
                 else (STUDENT_SAMPLING["temperature"] if student else None),
-                "billing": STUDENT_BILLING if student else OPEN_BILLING,
+                "billing": STUDENT_BILLING
+                if student
+                else (LOCAL_BILLING if open_model in LOCAL_MODELS else OPEN_BILLING),
                 "max_turns": settings.sdk_max_turns,
                 "sdk_total_tokens_limit": settings.sdk_total_tokens_limit,
             }
@@ -1011,6 +1015,10 @@ async def run_split(
             **runtime_tags,
             **({"campaign": campaign} if campaign else {}),
         },
+        # An open run's agent is `open_model`; the bundle's DeepSeek
+        # `lm_mini`/`lm_max` make no calls in it, so the run must not name them.
+        actor_model=str(open_model) if runtime == "open_agent" else None,
+        omit_fingerprint=("lm_mini", "lm_max") if runtime == "open_agent" else (),
     ) as rec:
         if draw is not None:
             rec.dict_artifact("train_draw.json", {**draw, "report_ids": report_ids})
