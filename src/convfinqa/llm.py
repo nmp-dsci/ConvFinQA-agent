@@ -271,8 +271,8 @@ STUDENT_MODELS: tuple[str, ...] = (
     "student-qwen3-4b-dpo1full-e0p5",
     "student-qwen3-4b-dpo1full-e1",
 )
-# A local model on the owner's Mac (nmp-ai-gateway): a Qwen4 build on
-# Ollama, reached through that repo's gateway at LOCAL_LLM_URL. It thinks at
+# A local model behind an OpenAI-compatible endpoint (Ollama), reached at
+# LOCAL_LLM_URL. It thinks at
 # the effort it is given, so unlike a student it takes low/high or none.
 LOCAL_MODELS: tuple[str, ...] = ("local-qwen4",)
 LOCAL_EFFORTS: tuple[str, ...] = ("none", "low", "high")
@@ -431,9 +431,9 @@ _LOCAL_SERVED = {"local-qwen4": "qwen4-local"}
 
 
 def _local_model(model: str, effort: str) -> OpenAIChatModel:
-    """A local model behind nmp-ai-gateway, thinking at `effort`.
+    """A local model behind an OpenAI-compatible endpoint, thinking at `effort`.
 
-    The key names this project for the gateway's traces; nothing checks it.
+    The key is a placeholder; nothing checks it.
     The effort goes in the body as `reasoning_effort` (Ollama's knob; "none"
     switches thinking off), and tool choice is left to the model as for the
     student, because a thinking model may not be forced into a tool call.

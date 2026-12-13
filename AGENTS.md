@@ -687,9 +687,9 @@ The invariants, all pinned by tests:
   AI 2.x records a refused call as a `tool-return` with `outcome: "retried"` (not
   `retry-feedback`) and can fold a turn's closing tool return into the next question's
   request; `sft/trajectories.turns` and `sft/rows` handle both (`tests/test_sft_rows.py`).
-- **`local-qwen4` is an opt-in open model served on the owner's Mac** (`llm.LOCAL_MODELS`,
+- **`local-qwen4` is an opt-in open model behind an OpenAI-compatible endpoint** (`llm.LOCAL_MODELS`,
   `_local_model`): a local Qwen4 behind an OpenAI-compatible endpoint at
-  `LOCAL_LLM_URL` (default `http://127.0.0.1:11435`, the planned gateway; Ollama itself is `:11434`).
+  `LOCAL_LLM_URL` (default `http://127.0.0.1:11435`, Ollama itself is `:11434`).
   Efforts `none`/`low`/`high`, billing `none`, cost 0. An open run logs `actor_model` and omits the
   bundle's DeepSeek `lm_mini`/`lm_max`, which make no calls in it. Run with `--concurrency 1` so
   Ollama keeps the system prompt cached. Test 100, high (owner-approved, 13 Dec 2026): 90.8% vs

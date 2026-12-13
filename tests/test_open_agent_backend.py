@@ -474,7 +474,7 @@ def test_the_server_serves_every_student_the_runner_names() -> None:
     assert command[command.index("--max-loras") + 1] == str(len(modal_app.ADAPTERS))
 
 
-# --- A local model (nmp-ai-gateway) -------------------------------------------
+# --- A local model -------------------------------------------
 
 
 def test_a_local_model_calls_the_gateway_with_its_effort(
