@@ -15,6 +15,18 @@ Two deployments, one build:
 
 ## Evaluation Results
 
+**Current champion: `sdk_v1`, 90.5% accuracy** (316 of 349 questions on the gate split, which the eval loop does not train on), up from 77.1% for `v2` on the same questions.
+
+| version | what changed | gate split (349 q) |
+|---------|--------------|-------------------:|
+| `v2` | four-agent pipeline, prompts optimised with GEPA | 77.1% |
+| `v8` | retriever prompt rewritten by the eval loop | 81.7% |
+| **`sdk_v1`** | the `v8` prompts distilled into one Claude session | **90.5%** ← champion |
+
+Each step was promoted on a paired significance test (p = 0.040, then p = 0.0003). Two caveats apply to the last one: the model and the architecture changed together, and the questions come from a public dataset. See [the Agent SDK experiment](#the-agent-sdk-experiment-s10) and the [case study](https://nmp-dsci.github.io/projects/convfinqa-agent/).
+
+### Earlier results: the four-agent pipeline on 770 questions
+
 Cached Pydantic AI evaluator across prompt versions. Reproduces offline from committed `evaluation/predictions/pydantic_predictions_<version>.csv` — no API calls when `REUSE_CACHE=1`.
 
 ### A note on what "held out" means here
@@ -24,7 +36,7 @@ The scored set is all 200 sampled conversations (770 questions), and **GEPA trai
 | version | never-seen (309 q) | overall (770 q) |
 |---------|-------------------:|----------------:|
 | v1      | 72.8%              | 73.0%           |
-| **v2**  | **77.7%** ← champion | 77.1%         |
+| **v2**  | **77.7%** ← champion at the time | 77.1% |
 | v3_1    | 73.5%              | 76.2%           |
 
 The v1 → v2 improvement is slightly *larger* on never-seen data (+4.9 pp) than the overall figure suggests (+4.2 pp); v3_1's regression is correspondingly larger. Both numbers are surfaced in the app, and split membership is inspectable under **Evaluations** (`/admin/evaluations`) — `GET /eval/splits`.
